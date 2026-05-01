@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | AI 생산성 코치</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple: #7C3AED;
+      --purple-light: #EDE9FE;
+      --purple-mid: #A78BFA;
+      --purple-dark: #5B21B6;
+      --text-main: #1E1B2E;
+      --text-sub: #6B7280;
+      --white: #FFFFFF;
+      --radius-card: 20px;
+      --shadow-card: 0 4px 24px rgba(124, 58, 237, 0.10);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--white);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 0 0 48px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(160deg, var(--purple-light) 0%, var(--white) 60%);
+      padding: 56px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.30);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      line-height: 1.5;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      max-width: 340px;
+    }
+
+    /* ── Cards ── */
+    .cards-section {
+      padding: 8px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid var(--purple-light);
+      padding: 24px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(124, 58, 237, 0.18);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 32px 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-label {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%);
+      color: var(--white);
+      text-align: center;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.30);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-btn:hover {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 100%);
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.38);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+    }
+
+    .cta-note {
+      font-size: 0.76rem;
+      color: #9CA3AF;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #C4B5FD;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="avatar">홍길</div>
+      <h1 class="hero-name">홍길동</h1>
+      <span class="hero-title">AI 생산성 코치</span>
+      <p class="hero-tagline">AI로 일하는 방식을 바꾸는<br>실전 가이드</p>
+      <p class="hero-desc">
+        복잡한 AI 도구를 실무에 바로 적용할 수 있도록<br>
+        단계별 노하우와 검증된 사례를 공유합니다.<br>
+        함께 더 스마트하게 일하는 방법을 찾아봐요.
+      </p>
+    </section>
+
+    <!-- 콘텐츠 카드 -->
+    <section class="cards-section" aria-label="주요 콘텐츠">
+      <article class="card">
+        <div class="card-icon">🚀</div>
+        <div class="card-body">
+          <h2 class="card-title">AI워크 스마트</h2>
+          <p class="card-desc">실전 AI 활용법 &amp; 성공 사례 — ChatGPT, Copilot 등 AI 툴로 업무 효율을 극대화하는 방법을 소개합니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-body">
+          <h2 class="card-title">AI동료 만들기</h2>
+          <p class="card-desc">No-code/Low-code 업무 자동화 — 코딩 없이도 반복 업무를 자동화하고, AI 에이전트를 팀원처럼 활용하는 법을 알려드립니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-body">
+          <h2 class="card-title">AI로 데이터 인사이트 발견</h2>
+          <p class="card-desc">데이터 분석 &amp; 시각화 — 엑셀·스프레드시트 데이터를 AI와 함께 분석해 의사결정에 바로 쓸 수 있는 인사이트를 뽑아냅니다.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" aria-label="커피챗 신청">
+      <p class="cta-label">30분 무료 커피챗으로 시작하세요 ☕</p>
+      <a
+        class="cta-btn"
+        href="https://forms.gle/UdxtqeheYsGfyCTKA"
+        onclick="window.open(this.href, '_blank'); return false;"
+        aria-label="커피챗 신청하기"
+      >
+        ☕ 커피챗 신청하기
+      </a>
+      <p class="cta-note">구글 폼으로 연결됩니다 · 무료 · 부담 없음</p>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 홍길동 · AI 생산성 코치</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // 카드 스크롤 Fade-in (IntersectionObserver)
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+  </script>
+</body>
+</html>
